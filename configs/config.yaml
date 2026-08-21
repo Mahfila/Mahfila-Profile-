@@ -1,0 +1,31 @@
+data:
+  smiles_col: smiles
+  target_col: docking_score
+  test_size: 0.15
+  val_size: 0.15
+  random_seed: 42
+
+featurization:
+  fp_radius: 2
+  fp_nbits: 2048
+  node_features: 9        # atom features
+  edge_features: 3        # bond features
+
+model:
+  gnn_hidden: 128
+  gnn_layers: 3
+  mlp_hidden: [512, 256, 128]
+  dropout: 0.3
+  fusion: concat          # how to combine GNN + fingerprint streams
+
+training:
+  epochs: 100
+  batch_size: 64
+  learning_rate: 0.001
+  weight_decay: 1e-5
+  patience: 15            # early stopping
+  scheduler: cosine
+
+logging:
+  save_dir: models/checkpoints
+  log_every: 10
